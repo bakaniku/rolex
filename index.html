@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROLEX 型號猜猜看</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="遊戲狀態">
+        <div>
+          <p class="eyebrow">ROLEX Reference Quiz</p>
+          <h1>型號猜猜看</h1>
+        </div>
+        <div class="scoreboard">
+          <div>
+            <span id="score">0</span>
+            <small>答對</small>
+          </div>
+          <div>
+            <span id="progress">0 / 0</span>
+            <small>進度</small>
+          </div>
+          <div>
+            <span id="streak">0</span>
+            <small>連勝</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="setupPanel" class="setup-panel">
+        <div class="setup-copy">
+          <h2>載入 ROLEX 圖片</h2>
+          <p id="setupMessage">
+            線上版會自動讀取 `images/manifest.json`；檔名中的數字總數需要剛好 6 個。
+          </p>
+        </div>
+        <label class="folder-picker">
+          <input id="imageInput" type="file" accept="image/*" webkitdirectory directory multiple />
+          <span>選擇圖片資料夾</span>
+        </label>
+      </section>
+
+      <section id="gamePanel" class="game-panel" hidden>
+        <div class="watch-stage">
+          <img id="watchImage" alt="待猜型號的 ROLEX 圖片" />
+        </div>
+
+        <div class="play-panel">
+          <form id="answerForm" class="answer-form" autocomplete="off">
+            <label for="answerInput">輸入 6 位數型號</label>
+            <div class="answer-row">
+              <input
+                id="answerInput"
+                name="answer"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                placeholder="例如 278271"
+              />
+              <button type="submit">送出</button>
+            </div>
+            <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="actions">
+            <button id="skipButton" type="button" class="ghost">跳過</button>
+            <button id="revealButton" type="button" class="ghost">顯示答案</button>
+            <button id="restartButton" type="button" class="ghost">重新開始</button>
+          </div>
+
+          <section class="mistakes-panel" aria-label="錯題紀錄">
+            <div class="mistakes-header">
+              <div>
+                <h2>錯題</h2>
+                <p><span id="mistakeCount">0</span> 個型號</p>
+              </div>
+              <button id="clearMistakesButton" type="button" class="ghost compact">清空</button>
+            </div>
+            <ol id="mistakeList" class="mistake-list"></ol>
+          </section>
+        </div>
+      </section>
+
+      <section id="finishedPanel" class="finished-panel" hidden>
+        <h2>完成</h2>
+        <p id="finalScore"></p>
+        <section class="mistakes-panel finish-mistakes" aria-label="錯題紀錄">
+          <div class="mistakes-header">
+            <div>
+              <h2>錯題</h2>
+              <p><span id="finishMistakeCount">0</span> 個型號</p>
+            </div>
+            <button id="finishClearMistakesButton" type="button" class="ghost compact">清空</button>
+          </div>
+          <ol id="finishMistakeList" class="mistake-list"></ol>
+        </section>
+        <button id="playAgainButton" type="button">再玩一次</button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
