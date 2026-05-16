@@ -2,6 +2,8 @@
 
 這是一個純靜態網頁小遊戲，可以本機打開 `index.html`，也可以部署成線上版讓別人用網址直接玩。
 
+線上版網址：https://bakaniku.github.io/rolex/
+
 ## 圖片準備
 
 線上版請把 ROLEX 圖片放在這個資料夾：
